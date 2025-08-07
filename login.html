@@ -13,9 +13,36 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #0e1217; /* Dark background */
+            background-color: #000000; /* Fully black background */
             color: #e2e8f0; /* Light gray text */
         }
+
+        /* Custom lavender color with glow effect */
+        .lavender-glow-text {
+            color: #a78bfa; /* Lighter, less saturated lavender */
+            text-shadow: 0 0 12px rgba(167, 139, 250, 0.5);
+        }
+        .lavender-glow-bg {
+            background-color: #6d28d9; /* Deeper lavender for backgrounds */
+            color: white;
+            box-shadow: 0 0 15px 4px rgba(109, 40, 217, 0.4);
+            transition: all 0.3s ease-in-out;
+        }
+        .lavender-glow-bg:hover {
+            background-color: #5b21b6;
+            box-shadow: 0 0 20px 6px rgba(109, 40, 217, 0.6);
+        }
+        .lavender-glow-cta-bg {
+             background-color: #f5f3ff;
+             color: #6d28d9;
+             box-shadow: 0 0 15px 4px rgba(221, 214, 254, 0.3);
+             transition: all 0.3s ease-in-out;
+        }
+         .lavender-glow-cta-bg:hover {
+             background-color: #eef2ff;
+             box-shadow: 0 0 20px 6px rgba(221, 214, 254, 0.5);
+        }
+
         /* Custom styles for the modal */
         .modal {
             transition: opacity 0.3s ease-in-out, visibility 0.3s ease-in-out;
@@ -25,10 +52,14 @@
             visibility: hidden;
         }
 
-        /* Hero section with a video background and overlay */
+        /* Full-screen hero section with video background */
         .hero-section {
             position: relative;
             overflow: hidden;
+            height: 100vh; /* Full viewport height */
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .hero-video {
             position: absolute;
@@ -41,7 +72,6 @@
             z-index: 0;
             transform: translate(-50%, -50%);
             object-fit: cover;
-            filter: grayscale(100%); /* Optional: Make the video grayscale */
         }
         .video-overlay {
             position: absolute;
@@ -49,12 +79,26 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(14, 18, 23, 0.7); /* Dark overlay for text readability */
+            background-color: rgba(0, 0, 0, 0.8); /* Darker overlay */
             z-index: 1;
         }
-        .hero-content {
+        .hero-content-container {
             position: relative;
             z-index: 2;
+            text-align: center;
+        }
+        
+        /* Header positioned over the video */
+        .hero-header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem;
+            z-index: 3;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
         }
 
         /* Animations for scroll effects */
@@ -77,54 +121,42 @@
 </head>
 <body>
 
-    <!-- Header / Navbar -->
-    <header class="p-6 bg-[#0e1217] shadow-sm sticky top-0 z-50">
-        <div class="container mx-auto flex justify-between items-center">
-            <!-- Logo with unique name "Aidoro" -->
-            <a href="#" class="text-2xl font-bold text-purple-500">Aidoro</a>
-            <!-- Navigation links and Sign Up button -->
-            <nav class="flex items-center space-x-4">
-                <a href="#" class="text-gray-300 hover:text-purple-500 font-medium transition duration-300">About</a>
-                <a href="#" class="text-gray-300 hover:text-purple-500 font-medium transition duration-300">Features</a>
-                <a href="#" class="text-gray-300 hover:text-purple-500 font-medium transition duration-300">Contact</a>
-                <button id="open-modal-btn" class="px-5 py-2 bg-purple-600 text-white font-medium rounded-full hover:bg-purple-700 transition duration-300 shadow-lg">Sign Up</button>
-            </nav>
-        </div>
-    </header>
-
     <main>
-        <!-- Hero Section with Video Background -->
-        <section class="hero-section text-center py-20 px-6 md:py-32">
+        <!-- Hero Section with Full-screen Video Background -->
+        <section class="hero-section">
+            <!-- Header integrated into Hero -->
+            <header class="hero-header">
+                <a href="#" class="text-2xl font-bold lavender-glow-text">Aidoro</a>
+                <nav class="flex items-center space-x-4">
+                    <button class="px-5 py-2 text-gray-300 font-medium rounded-full hover:bg-gray-800 transition duration-300">Login</button>
+                    <button id="open-modal-btn" class="px-5 py-2 lavender-glow-bg text-white font-medium rounded-full">Sign Up</button>
+                </nav>
+            </header>
+
             <video class="hero-video" autoplay muted loop>
-                <!--
-                TO ADD YOUR VIDEO:
-                Replace 'YOUR_VIDEO_PATH_HERE.mp4' with the path to your video file.
-                The video should be in the same folder as your HTML file for a simple local path.
-                Example: <source src="my_video.mp4" type="video/mp4">
-                -->
-                <source src="C:\GitHub\aidoro\3288307-uhd_2560_1440_30fps.mp4" type="video/mp4">
+                <!-- Using the previous royalty-free video source -->
+                <source src="backgroundvid.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
             <div class="video-overlay"></div>
-            <div class="container mx-auto max-w-4xl hero-content">
+            
+            <div class="container mx-auto max-w-4xl hero-content-container px-6">
                 <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4 text-white">The Campus Skill Exchange for GRIET Students</h1>
-                <p class="text-lg md:text-xl text-gray-400 mb-8">Exclusively for Gokaraju Rangaraju Institute of Engineering and Technology students. Offer your skills, request help, and earn points on your campus. Build your network and get things done.</p>
-                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
-                    <button class="px-8 py-3 bg-purple-600 text-white font-bold rounded-full hover:bg-purple-700 transition duration-300 shadow-xl">Get Started</button>
-                    <button class="px-8 py-3 bg-gray-700 text-gray-200 font-bold rounded-full hover:bg-gray-600 transition duration-300 shadow-lg">Learn More</button>
+                <p class="text-lg md:text-xl text-gray-400 mb-8">Offer your skills, request help, and earn points on your campus. Build your network and get things done.</p>
+                <div class="flex justify-center">
+                    <button id="get-started-btn" class="px-8 py-3 lavender-glow-bg text-white font-bold rounded-full">Get Started</button>
                 </div>
             </div>
         </section>
 
         <!-- Core Features Section -->
-        <section class="py-20 px-6 bg-[#1a202c]">
+        <section class="py-20 px-6 bg-black">
             <div class="container mx-auto">
                 <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-white animated-element">How It Works for the GRIET Community</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     <!-- Feature Card 1: User Authentication -->
-                    <div class="bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition duration-300 animated-element delay-100">
-                        <div class="w-12 h-12 bg-purple-900 text-purple-400 rounded-full flex items-center justify-center mb-4">
-                            <!-- Icon for User Auth -->
+                    <div class="bg-gray-900 p-8 rounded-2xl shadow-lg hover:shadow-xl transition duration-300 animated-element delay-100 border border-gray-800">
+                        <div class="w-12 h-12 bg-gray-800 lavender-glow-text rounded-full flex items-center justify-center mb-4">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user-check"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><polyline points="16 11 18 13 22 9"/></svg>
                         </div>
                         <h3 class="text-xl font-semibold mb-2 text-white">Secure GRIET Access</h3>
@@ -132,9 +164,8 @@
                     </div>
 
                     <!-- Feature Card 2: Gigs / Help Requests -->
-                    <div class="bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition duration-300 animated-element delay-200">
-                        <div class="w-12 h-12 bg-purple-900 text-purple-400 rounded-full flex items-center justify-center mb-4">
-                            <!-- Icon for Gigs -->
+                    <div class="bg-gray-900 p-8 rounded-2xl shadow-lg hover:shadow-xl transition duration-300 animated-element delay-200 border border-gray-800">
+                        <div class="w-12 h-12 bg-gray-800 lavender-glow-text rounded-full flex items-center justify-center mb-4">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-list-todo"><rect x="3" y="5" width="6" height="6" rx="1"/><path d="m3 17h18"/><path d="m3 12h18"/><path d="M12 5h9"/></svg>
                         </div>
                         <h3 class="text-xl font-semibold mb-2 text-white">Post & Find Gigs</h3>
@@ -142,9 +173,8 @@
                     </div>
 
                     <!-- Feature Card 3: Points System -->
-                    <div class="bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition duration-300 animated-element delay-300">
-                        <div class="w-12 h-12 bg-purple-900 text-purple-400 rounded-full flex items-center justify-center mb-4">
-                            <!-- Icon for Points -->
+                    <div class="bg-gray-900 p-8 rounded-2xl shadow-lg hover:shadow-xl transition duration-300 animated-element delay-300 border border-gray-800">
+                        <div class="w-12 h-12 bg-gray-800 lavender-glow-text rounded-full flex items-center justify-center mb-4">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-coins"><path d="M9.9 14.2 13 18.2a1 1 0 0 0 1.2.6H20"/><path d="M10.5 7.2 13 4a1 1 0 0 1 1.2-.6h5.6a1 1 0 0 1 .9 1.4l-.2.4"/><path d="m20.2 11-1.3-.4a1 1 0 0 0-.7.2l-1.3 1.4a1 1 0 0 0 .2 1.5l1.3.4a1 1 0 0 0 .7-.2l1.3-1.4a1 1 0 0 0-.2-1.5z"/><path d="M5.8 8.8 7.6 9a1 1 0 0 1 .6.2l3.3 3.3a1 1 0 0 1-.2 1.5L8.9 15a1 1 0 0 1-1.5-.2L5.4 11.5a1 1 0 0 1 .2-1.5z"/><circle cx="12" cy="9" r="4"/></svg>
                         </div>
                         <h3 class="text-xl font-semibold mb-2 text-white">Point-Based Economy</h3>
@@ -152,9 +182,8 @@
                     </div>
 
                     <!-- Feature Card 4: Rating & Review System -->
-                    <div class="bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition duration-300 animated-element delay-400">
-                        <div class="w-12 h-12 bg-purple-900 text-purple-400 rounded-full flex items-center justify-center mb-4">
-                            <!-- Icon for Rating -->
+                    <div class="bg-gray-900 p-8 rounded-2xl shadow-lg hover:shadow-xl transition duration-300 animated-element delay-400 border border-gray-800">
+                        <div class="w-12 h-12 bg-gray-800 lavender-glow-text rounded-full flex items-center justify-center mb-4">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
                         </div>
                         <h3 class="text-xl font-semibold mb-2 text-white">Ratings & Reviews</h3>
@@ -162,9 +191,8 @@
                     </div>
 
                     <!-- Feature Card 5: Reputation -->
-                    <div class="bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition duration-300 animated-element delay-500">
-                        <div class="w-12 h-12 bg-purple-900 text-purple-400 rounded-full flex items-center justify-center mb-4">
-                            <!-- Icon for Reputation -->
+                    <div class="bg-gray-900 p-8 rounded-2xl shadow-lg hover:shadow-xl transition duration-300 animated-element delay-500 border border-gray-800">
+                        <div class="w-12 h-12 bg-gray-800 lavender-glow-text rounded-full flex items-center justify-center mb-4">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-medal"><path d="M7.21 15.77 5.15 17.83a2.5 2.5 0 1 1-3.53-3.53l2.06-2.06"/><path d="m14 2-1.8 2.5-.3.4a2 2 0 0 1-2.6.4l-.4-.3L7 2"/><path d="M17.43 2.76a2 2 0 0 0-2.88.22L12 7l-2.55-4.03a2 2 0 0 0-2.88-.22c-.78.58-.94 1.76-.32 2.53l5.3 6.94c.91 1.2 2.61 1.39 3.73.49l4.5-3.54c.98-.77 1.2-2.22.56-3.3z"/></svg>
                         </div>
                         <h3 class="text-xl font-semibold mb-2 text-white">Build Your Reputation</h3>
@@ -172,9 +200,8 @@
                     </div>
 
                     <!-- Feature Card 6: Dashboard -->
-                    <div class="bg-gray-800 p-8 rounded-2xl shadow-lg hover:shadow-xl transition duration-300 animated-element delay-600">
-                        <div class="w-12 h-12 bg-purple-900 text-purple-400 rounded-full flex items-center justify-center mb-4">
-                            <!-- Icon for Dashboard -->
+                    <div class="bg-gray-900 p-8 rounded-2xl shadow-lg hover:shadow-xl transition duration-300 animated-element delay-600 border border-gray-800">
+                        <div class="w-12 h-12 bg-gray-800 lavender-glow-text rounded-full flex items-center justify-center mb-4">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout-dashboard"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
                         </div>
                         <h3 class="text-xl font-semibold mb-2 text-white">Personal Dashboard</h3>
@@ -185,44 +212,43 @@
         </section>
 
         <!-- Call to Action Section -->
-        <section class="py-20 px-6 bg-purple-600 text-white text-center animated-element">
+        <section class="py-20 px-6 bg-black text-white text-center animated-element">
             <div class="container mx-auto max-w-2xl">
                 <h2 class="text-3xl md:text-4xl font-bold mb-4">Ready to Get Started?</h2>
-                <p class="text-lg mb-8">Join the growing community of students at GRIET helping each other succeed.</p>
-                <button id="open-modal-cta" class="px-8 py-3 bg-white text-purple-600 font-bold rounded-full hover:bg-gray-100 transition duration-300 shadow-xl">Sign Up for Free</button>
+                <p class="text-lg mb-8 text-gray-400">Join the growing community of students at GRIET helping each other succeed.</p>
+                <button id="open-modal-cta" class="px-8 py-3 lavender-glow-cta-bg font-bold rounded-full">Sign Up for Free</button>
             </div>
         </section>
     </main>
 
     <!-- Footer -->
-    <footer class="p-6 bg-[#0e1217] text-gray-400 text-center">
+    <footer class="p-6 bg-black text-gray-400 text-center">
         <p>&copy; 2024 Aidoro. All rights reserved.</p>
     </footer>
 
     <!-- Sign-up Modal -->
-    <div id="signup-modal" class="modal fixed inset-0 bg-gray-900 bg-opacity-75 flex items-center justify-center p-4 z-[999] hidden">
-        <div class="modal-content bg-gray-800 p-8 rounded-xl shadow-2xl max-w-md w-full relative">
+    <div id="signup-modal" class="modal fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center p-4 z-[999] hidden">
+        <div class="modal-content bg-gray-900 p-8 rounded-xl shadow-2xl max-w-md w-full relative border border-gray-700">
             <button id="close-modal-btn" class="absolute top-4 right-4 text-gray-400 hover:text-gray-200 transition duration-300">
-                <!-- Close icon -->
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
             </button>
             <h2 class="text-2xl font-bold mb-4 text-center text-white">Create Your Aidoro Account</h2>
             <form class="space-y-4">
                 <div>
                     <label for="name" class="block text-sm font-medium text-gray-300">Full Name</label>
-                    <input type="text" id="name" class="mt-1 block w-full rounded-md border-gray-600 bg-gray-700 text-white shadow-sm focus:border-purple-500 focus:ring-purple-500 transition duration-300" placeholder="John Doe">
+                    <input type="text" id="name" class="mt-1 block w-full rounded-md border-gray-700 bg-gray-800 text-white shadow-sm focus:border-violet-500 focus:ring-violet-500 transition duration-300" placeholder="John Doe">
                 </div>
                 <div>
                     <label for="email" class="block text-sm font-medium text-gray-300">GRIET Email</label>
-                    <input type="email" id="email" class="mt-1 block w-full rounded-md border-gray-600 bg-gray-700 text-white shadow-sm focus:border-purple-500 focus:ring-purple-500 transition duration-300" placeholder="john.doe@griet.ac.in">
+                    <input type="email" id="email" class="mt-1 block w-full rounded-md border-gray-700 bg-gray-800 text-white shadow-sm focus:border-violet-500 focus:ring-violet-500 transition duration-300" placeholder="john.doe@griet.ac.in">
                 </div>
                 <div>
                     <label for="password" class="block text-sm font-medium text-gray-300">Password</label>
-                    <input type="password" id="password" class="mt-1 block w-full rounded-md border-gray-600 bg-gray-700 text-white shadow-sm focus:border-purple-500 focus:ring-purple-500 transition duration-300" placeholder="••••••••">
+                    <input type="password" id="password" class="mt-1 block w-full rounded-md border-gray-700 bg-gray-800 text-white shadow-sm focus:border-violet-500 focus:ring-violet-500 transition duration-300" placeholder="••••••••">
                 </div>
-                <button type="submit" class="w-full px-4 py-2 bg-purple-600 text-white font-medium rounded-md hover:bg-purple-700 transition duration-300 shadow-lg">Sign Up</button>
+                <button type="submit" class="w-full px-4 py-2 lavender-glow-bg text-white font-medium rounded-md">Sign Up</button>
             </form>
-            <p class="mt-4 text-center text-sm text-gray-400">Already have an account? <a href="#" class="text-purple-500 hover:underline">Log in</a></p>
+            <p class="mt-4 text-center text-sm text-gray-400">Already have an account? <a href="#" class="lavender-glow-text hover:underline">Log in</a></p>
         </div>
     </div>
     
@@ -232,14 +258,18 @@
             // Modal functionality
             const modal = document.getElementById('signup-modal');
             const openModalBtn = document.getElementById('open-modal-btn');
+            const getStartedBtn = document.getElementById('get-started-btn');
             const openModalCta = document.getElementById('open-modal-cta');
             const closeModalBtn = document.getElementById('close-modal-btn');
 
             const showModal = () => { modal.classList.remove('hidden'); };
             const hideModal = () => { modal.classList.add('hidden'); };
 
-            openModalBtn.addEventListener('click', showModal);
-            openModalCta.addEventListener('click', showModal);
+            // Attach event listeners to all buttons that should open the modal
+            [openModalBtn, getStartedBtn, openModalCta].forEach(btn => {
+                if(btn) btn.addEventListener('click', showModal);
+            });
+            
             closeModalBtn.addEventListener('click', hideModal);
 
             window.addEventListener('click', (e) => {
